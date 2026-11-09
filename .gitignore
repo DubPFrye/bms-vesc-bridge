@@ -1,0 +1,21 @@
+# STM32CubeIDE build output
+firmware/**/Debug/
+firmware/**/Release/
+*.o
+*.d
+*.su
+*.map
+*.list
+
+# IDE / OS clutter
+.metadata/
+*.launch.bak
+.DS_Store
+Thumbs.db
+
+# Site build output
+/site/
+
+# Local page build / preview
+/_preview/
+/dist/
