@@ -42,4 +42,6 @@ Bridge → VESC CAN connector: GND → −, SN65 CANL → CAL, SN65 CANH → CAH
 ## Still to confirm
 
 - Which harness wire colors land on CAL vs CAH (check at the connector against the pin order above).
-- LLT BMS UART connector pinout and how it lands on PA9 / PA10 / GND.
+- LLT BMS UART connector: JBD datasheets (SP22S003, AP21S002, SP24S004) give HY2.0-4P,
+  pin 1 GND (B−) → G, pin 2 RXD → PA9, pin 3 TXD → PA10, pin 4 VDD 11–15 V → **not connected**.
+  Confirm pin 1 and measure on the actual board (see docs/research/jbd-uart-protocol.md).
