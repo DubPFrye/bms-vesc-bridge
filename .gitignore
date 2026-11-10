@@ -19,3 +19,4 @@ Thumbs.db
 # Local page build / preview
 /_preview/
 /dist/
+build/

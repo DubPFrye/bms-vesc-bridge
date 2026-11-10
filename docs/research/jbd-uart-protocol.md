@@ -88,3 +88,5 @@ Data length = 2 × cells; each cell is big-endian uint16 in mV.
 | SoC | computed from capacity | `buf[23]` |
 
 Also: handle status 0x80; verify response checksums; current sign is charge-positive.
+
+All fixed in `main.c` (`LLT_Transact` / `LLT_GetData`).

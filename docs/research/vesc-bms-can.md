@@ -45,6 +45,9 @@ Cells and temperatures must arrive as a contiguous sequence starting at index 0 
 
 ## What `main.c` must change
 
+Done in `main.c`: items 1–5 (sends every 200 ms, sender ID `BRIDGE_CAN_ID` = 10). Item 6 (PING/PONG) is not
+implemented: answering as a VESC BMS would make VESC Tool try commands the bridge can't answer.
+
 1. Packet IDs: 0x370–0x376 → 38–45 (+53/54 optional).
 2. Low byte of the ID: the bridge's own controller ID (not the VESC's).
 3. BMS_TEMPS: add the start-index and count bytes; 3 values per frame.
