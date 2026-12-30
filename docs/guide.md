@@ -88,9 +88,15 @@ On the Flipsky Mini FSESC6.7 PRO, the 4-pin CAN connector reads **−, CAL, CAH,
 3. In `Core/Src/main.c`, comment out `#define CAN_TEST_MODE` to use the real BMS. Leave it in for a first CAN-only test.
 4. Build and run with the ST-Link connected (SWDIO, SWCLK, GND). Leave the ST-Link's 3.3V wire disconnected when the VESC is powering the board.
 
+No STM32CubeIDE? `firmware/VESC2LLT/Makefile` builds the same firmware with the plain `arm-none-eabi-gcc` toolchain: run `make` in that folder and flash `build/VESC2LLT.bin` at `0x08000000`.
+
+The bridge sends on the CAN bus as controller ID **10** (`BRIDGE_CAN_ID` in `main.c`). Change it if one of your VESCs already uses 10.
+
 ## Step 3: Set up the VESC
 
-*To be written: VESC Tool BMS settings (CAN BMS type, cell voltage limits, what happens when BMS messages stop arriving).*
+*To be written: VESC Tool BMS settings (CAN BMS type, cell voltage limits).*
+
+> **Important:** the VESC only applies BMS limits while BMS messages keep arriving. If nothing arrives for 2 seconds (bridge unplugged, BMS not answering, CAN wire broken), the VESC **drops the limits and keeps running without cell-level protection**. The bridge deliberately stops sending when its BMS data is more than 1.5 s old, so the VESC never acts on frozen values. Your BMS's own cut-off is then the only protection left.
 
 ## Step 4: Bench test
 
@@ -99,6 +105,16 @@ On the Flipsky Mini FSESC6.7 PRO, the 4-pin CAN connector reads **−, CAL, CAH,
 3. Unplug the UART, then the CAN wires, and confirm the VESC reacts the way you expect before you ride.
 
 ## Troubleshooting
+
+**The status LED** (green, PC13) shows what the bridge is doing:
+
+| LED | Meaning |
+|---|---|
+| 1 short flash every 2 s | Working: BMS answering, VESC acknowledging the CAN frames |
+| 2 flashes every 2 s | No valid reply from the BMS. Check the TX/RX wires (PA9 → BMS RXD, PA10 → BMS TXD) and GND |
+| 3 flashes every 2 s | CAN frames not acknowledged. The VESC is off, CANH/CANL are swapped or broken, or the bus isn't terminated |
+| 10 fast flashes, repeating | CAN didn't start, and the firmware has stopped. The Blue Pill can't see the transceiver on PB8: check SN65HVD230 power (3.3V), its Rs pin to GND, and CRX → PB8 |
+| LED stays on or off | Firmware not running. Reflash it |
 
 - **CANH and CANL both sit at about 2.2–2.5V with almost no difference between them:** the bus is idle and nothing is transmitting. Check the PB8/PB9 wiring to CRX/CTX, and that CAN started in firmware.
 - **Nothing on VESC Tool's BMS page:** check that both ends use 500 kbps, and that CANH and CANL aren't swapped.
